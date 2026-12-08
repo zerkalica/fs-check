@@ -1,0 +1,646 @@
+{
+ "ntfs (0x7366746E NTFS (ntfs3))": {
+  "sections": {
+   "файл: правка содержимого": [
+    "size",
+    "ctime",
+    "mtime"
+   ],
+   "файл: правка + возврат mtime": [
+    "size",
+    "ctime"
+   ],
+   "файл: chmod 444": [
+    "mode"
+   ],
+   "файл: rename f -> g": [],
+   "файл: unlink + create g": [
+    "size",
+    "btime"
+   ],
+   "папка: mkdir sub": [
+    "ctime",
+    "mtime"
+   ],
+   "папка: write sub/x (внук)": [],
+   "папка: rm -r sub": [],
+   "папка: chmod": [],
+   "папка: rm+mkdir rc": []
+  },
+  "version": {
+   "файл: rm+create в одном тике": [],
+   "файл: правка, длина меняется": [
+    "size"
+   ],
+   "файл: перезапись той же длины": [],
+   "файл: touch (utimes)": [
+    "mtime"
+   ],
+   "файл: rename vv -> vv2": [],
+   "папка: mkdir s (подкаталог)": [],
+   "папка: create f (файл)": [
+    "mtime"
+   ],
+   "папка: rm -r s": [],
+   "папка: правка f (внук)": []
+  },
+  "watch": {
+   "mkdir w": [
+    "rename w"
+   ],
+   "rename w -> w2": [
+    "rename w",
+    "rename w2"
+   ],
+   "rm -r w2": [
+    "rename w2"
+   ],
+   "write new file n": [
+    "rename n",
+    "change n"
+   ],
+   "write again n": [
+    "change n"
+   ],
+   "[имена] mkdir a": [
+    "rename \"a\""
+   ],
+   "[имена] mkdir a/a": [],
+   "[имена] write a/a/x": [],
+   "[имена] mv a/a a/b": [],
+   "[имена] mv a a1": [
+    "rename \"a\"",
+    "rename \"a1\""
+   ],
+   "[имена] write a1/b/y (внук)": [],
+   "[имена] mv a1/b a1/c": [],
+   "[имена] rm -rf a1": [
+    "rename \"a1\""
+   ],
+   "[имена] mkdir z (жив ли вотчер)": [
+    "rename \"z\""
+   ],
+   "[имена] вотчер на файле (эталон)": [
+    "change \"file\""
+   ]
+  },
+  "tag": "ntfs",
+  "fs": "0x7366746E NTFS (ntfs3)",
+  "driver": "ntfs3",
+  "platform": "linux x64 node v26.14.0",
+  "mtime": {
+   "uniq": 12,
+   "ints": false,
+   "fraction": 0.697998046875,
+   "minDelta": 24.999755859375,
+   "grid": null
+  },
+  "btime": {
+   "folder": {
+    "repeats": 36,
+    "minDelta": 1,
+    "uniq": 4,
+    "zero": false
+   },
+   "file": {
+    "repeats": 36,
+    "minDelta": 1,
+    "uniq": 4,
+    "zero": false
+   }
+  },
+  "watch_empty": 0,
+  "tunneling": {
+   "zero": false,
+   "steps": [
+    {
+     "gap": 0,
+     "sameBtime": true,
+     "sameIno": true,
+     "dbtime": 0
+    },
+    {
+     "gap": 5,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 5
+    },
+    {
+     "gap": 500,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 505.9970703125
+    },
+    {
+     "gap": 1200,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 1706.990234375
+    }
+   ]
+  },
+  "hardlink": {
+   "sameIno": true,
+   "nlink": [
+    1,
+    2
+   ]
+  },
+  "remount": {
+   "fresh": {
+    "changed": [],
+    "ctimeEqMtime": true
+   },
+   "old": {
+    "changed": [],
+    "ctimeEqMtime": false
+   },
+   "dir": {
+    "changed": [],
+    "ctimeEqMtime": true
+   }
+  }
+ },
+ "fat32 (0x4D44 FAT (vfat))": {
+  "sections": {
+   "файл: правка содержимого": [
+    "size"
+   ],
+   "файл: правка + возврат mtime": [
+    "size"
+   ],
+   "файл: chmod 444": [],
+   "файл: rename f -> g": [],
+   "файл: unlink + create g": [
+    "ino",
+    "size",
+    "btime"
+   ],
+   "папка: mkdir sub": [
+    "nlink"
+   ],
+   "папка: write sub/x (внук)": [],
+   "папка: rm -r sub": [
+    "nlink"
+   ],
+   "папка: chmod": [],
+   "папка: rm+mkdir rc": [
+    "ino"
+   ]
+  },
+  "version": {
+   "файл: rm+create в одном тике": [
+    "ino"
+   ],
+   "файл: правка, длина меняется": [
+    "size"
+   ],
+   "файл: перезапись той же длины": [],
+   "файл: touch (utimes)": [
+    "mtime"
+   ],
+   "файл: rename vv -> vv2": [],
+   "папка: mkdir s (подкаталог)": [
+    "nlink"
+   ],
+   "папка: create f (файл)": [],
+   "папка: rm -r s": [
+    "nlink"
+   ],
+   "папка: правка f (внук)": []
+  },
+  "watch": {
+   "mkdir w": [
+    "rename w"
+   ],
+   "rename w -> w2": [
+    "rename w",
+    "rename w2"
+   ],
+   "rm -r w2": [
+    "rename w2"
+   ],
+   "write new file n": [
+    "rename n",
+    "change n"
+   ],
+   "write again n": [
+    "change n"
+   ],
+   "[имена] mkdir a": [
+    "rename \"a\""
+   ],
+   "[имена] mkdir a/a": [],
+   "[имена] write a/a/x": [],
+   "[имена] mv a/a a/b": [],
+   "[имена] mv a a1": [
+    "rename \"a\"",
+    "rename \"a1\""
+   ],
+   "[имена] write a1/b/y (внук)": [],
+   "[имена] mv a1/b a1/c": [],
+   "[имена] rm -rf a1": [
+    "rename \"a1\""
+   ],
+   "[имена] mkdir z (жив ли вотчер)": [
+    "rename \"z\""
+   ],
+   "[имена] вотчер на файле (эталон)": [
+    "change \"file\""
+   ]
+  },
+  "tag": "fat32",
+  "fs": "0x4D44 FAT (vfat)",
+  "driver": "vfat",
+  "platform": "linux x64 node v26.14.0",
+  "mtime": {
+   "uniq": 1,
+   "ints": true,
+   "fraction": 0,
+   "minDelta": null,
+   "grid": null
+  },
+  "btime": {
+   "folder": {
+    "repeats": 39,
+    "minDelta": null,
+    "uniq": 1,
+    "zero": false
+   },
+   "file": {
+    "repeats": 38,
+    "minDelta": 10,
+    "uniq": 2,
+    "zero": false
+   }
+  },
+  "watch_empty": 0,
+  "tunneling": {
+   "zero": false,
+   "steps": [
+    {
+     "gap": 0,
+     "sameBtime": true,
+     "sameIno": false,
+     "dbtime": 0
+    },
+    {
+     "gap": 5,
+     "sameBtime": true,
+     "sameIno": false,
+     "dbtime": 0
+    },
+    {
+     "gap": 500,
+     "sameBtime": false,
+     "sameIno": false,
+     "dbtime": 500
+    },
+    {
+     "gap": 1200,
+     "sameBtime": false,
+     "sameIno": false,
+     "dbtime": 1700
+    }
+   ]
+  },
+  "hardlink": {
+   "err": "EPERM"
+  },
+  "remount": {
+   "fresh": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   },
+   "old": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   },
+   "dir": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   }
+  }
+ },
+ "exfat (0x65735546 FUSE)": {
+  "sections": {
+   "файл: правка содержимого": [
+    "size"
+   ],
+   "файл: правка + возврат mtime": [
+    "size"
+   ],
+   "файл: chmod 444": [],
+   "файл: rename f -> g": [],
+   "файл: unlink + create g": [
+    "ino",
+    "size"
+   ],
+   "папка: mkdir sub": [],
+   "папка: write sub/x (внук)": [],
+   "папка: rm -r sub": [],
+   "папка: chmod": [],
+   "папка: rm+mkdir rc": [
+    "ino"
+   ]
+  },
+  "version": {
+   "файл: rm+create в одном тике": [
+    "ino"
+   ],
+   "файл: правка, длина меняется": [
+    "size"
+   ],
+   "файл: перезапись той же длины": [],
+   "файл: touch (utimes)": [
+    "mtime"
+   ],
+   "файл: rename vv -> vv2": [],
+   "папка: mkdir s (подкаталог)": [],
+   "папка: create f (файл)": [],
+   "папка: rm -r s": [],
+   "папка: правка f (внук)": []
+  },
+  "watch": {
+   "mkdir w": [
+    "rename w"
+   ],
+   "rename w -> w2": [
+    "rename w",
+    "rename w2"
+   ],
+   "rm -r w2": [
+    "rename w2"
+   ],
+   "write new file n": [
+    "rename n",
+    "change n"
+   ],
+   "write again n": [
+    "change n"
+   ],
+   "[имена] mkdir a": [
+    "rename \"a\""
+   ],
+   "[имена] mkdir a/a": [],
+   "[имена] write a/a/x": [],
+   "[имена] mv a/a a/b": [],
+   "[имена] mv a a1": [
+    "rename \"a\"",
+    "rename \"a1\""
+   ],
+   "[имена] write a1/b/y (внук)": [],
+   "[имена] mv a1/b a1/c": [],
+   "[имена] rm -rf a1": [
+    "rename \"a1\""
+   ],
+   "[имена] mkdir z (жив ли вотчер)": [
+    "rename \"z\""
+   ],
+   "[имена] вотчер на файле (эталон)": [
+    "change \"file\""
+   ]
+  },
+  "tag": "exfat",
+  "fs": "0x65735546 FUSE",
+  "driver": "fuseblk",
+  "platform": "linux x64 node v26.14.0",
+  "mtime": {
+   "uniq": 1,
+   "ints": true,
+   "fraction": 0,
+   "minDelta": null,
+   "grid": null
+  },
+  "btime": {
+   "folder": {
+    "zero": true
+   },
+   "file": {
+    "zero": true
+   }
+  },
+  "watch_empty": 0,
+  "tunneling": {
+   "zero": true
+  },
+  "hardlink": {
+   "err": "EPERM"
+  },
+  "remount": {
+   "fresh": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   },
+   "old": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   },
+   "dir": {
+    "changed": [
+     "ino"
+    ],
+    "ctimeEqMtime": true
+   }
+  }
+ },
+ "ext4 (0xEF53 ext2/3/4)": {
+  "sections": {
+   "файл: правка содержимого": [
+    "size",
+    "ctime",
+    "mtime"
+   ],
+   "файл: правка + возврат mtime": [
+    "size",
+    "ctime"
+   ],
+   "файл: chmod 444": [
+    "mode",
+    "ctime"
+   ],
+   "файл: rename f -> g": [
+    "ctime"
+   ],
+   "файл: unlink + create g": [
+    "size",
+    "btime",
+    "ctime"
+   ],
+   "папка: mkdir sub": [
+    "nlink",
+    "ctime",
+    "mtime"
+   ],
+   "папка: write sub/x (внук)": [],
+   "папка: rm -r sub": [
+    "nlink",
+    "ctime",
+    "mtime"
+   ],
+   "папка: chmod": [
+    "ctime"
+   ],
+   "папка: rm+mkdir rc": [
+    "btime",
+    "ctime",
+    "mtime"
+   ]
+  },
+  "version": {
+   "файл: rm+create в одном тике": [
+    "btime",
+    "mtime"
+   ],
+   "файл: правка, длина меняется": [
+    "size",
+    "mtime"
+   ],
+   "файл: перезапись той же длины": [
+    "mtime"
+   ],
+   "файл: touch (utimes)": [
+    "mtime"
+   ],
+   "файл: rename vv -> vv2": [],
+   "папка: mkdir s (подкаталог)": [
+    "nlink",
+    "mtime"
+   ],
+   "папка: create f (файл)": [
+    "mtime"
+   ],
+   "папка: rm -r s": [
+    "nlink",
+    "mtime"
+   ],
+   "папка: правка f (внук)": []
+  },
+  "watch": {
+   "mkdir w": [
+    "rename w"
+   ],
+   "rename w -> w2": [
+    "rename w",
+    "rename w2"
+   ],
+   "rm -r w2": [
+    "rename w2"
+   ],
+   "write new file n": [
+    "rename n",
+    "change n"
+   ],
+   "write again n": [
+    "change n"
+   ],
+   "[имена] mkdir a": [
+    "rename \"a\""
+   ],
+   "[имена] mkdir a/a": [],
+   "[имена] write a/a/x": [],
+   "[имена] mv a/a a/b": [],
+   "[имена] mv a a1": [
+    "rename \"a\"",
+    "rename \"a1\""
+   ],
+   "[имена] write a1/b/y (внук)": [],
+   "[имена] mv a1/b a1/c": [],
+   "[имена] rm -rf a1": [
+    "rename \"a1\""
+   ],
+   "[имена] mkdir z (жив ли вотчер)": [
+    "rename \"z\""
+   ],
+   "[имена] вотчер на файле (эталон)": [
+    "change \"file\""
+   ]
+  },
+  "tag": "ext4",
+  "fs": "0xEF53 ext2/3/4",
+  "driver": "ext4",
+  "platform": "linux x64 node v26.14.0",
+  "mtime": {
+   "uniq": 12,
+   "ints": false,
+   "fraction": 0.672607421875,
+   "minDelta": 24.7392578125,
+   "grid": null
+  },
+  "btime": {
+   "folder": {
+    "repeats": 0,
+    "minDelta": 0.08056640625,
+    "uniq": 40,
+    "zero": false
+   },
+   "file": {
+    "repeats": 0,
+    "minDelta": 0.064208984375,
+    "uniq": 40,
+    "zero": false
+   }
+  },
+  "watch_empty": 0,
+  "tunneling": {
+   "zero": false,
+   "steps": [
+    {
+     "gap": 0,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 0.267578125
+    },
+    {
+     "gap": 5,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 4.524658203125
+    },
+    {
+     "gap": 500,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 505.521728515625
+    },
+    {
+     "gap": 1200,
+     "sameBtime": false,
+     "sameIno": true,
+     "dbtime": 1705.514892578125
+    }
+   ]
+  },
+  "hardlink": {
+   "sameIno": true,
+   "nlink": [
+    1,
+    2
+   ]
+  },
+  "remount": {
+   "fresh": {
+    "changed": [],
+    "ctimeEqMtime": true
+   },
+   "old": {
+    "changed": [],
+    "ctimeEqMtime": false
+   },
+   "dir": {
+    "changed": [],
+    "ctimeEqMtime": true
+   }
+  }
+ }
+}

@@ -1,0 +1,398 @@
+
+=== ntfs ===
+образ: /dev/shm/fsc-check-ntfs-293982.img (64 МБ)
+точка: /tmp/fsc-check-ntfs.7VFQg3, драйвер: ntfs3 (или ntfs-3g)
+Cluster size has been automatically set to 4096 bytes.
+Creating NTFS volume structures.
+mkntfs completed successfully. Have a nice day.
+platform : linux x64 node v26.14.0
+target   : /tmp/fsc-check-ntfs.7VFQg3/fsc_check
+fs       : 0x7366746E NTFS (ntfs3)
+mount    : /dev/loop0 on /tmp/fsc-check-ntfs.7VFQg3 (ntfs3) rw,relatime
+tz       : Europe/Moscow offset -180 min
+
+файл: правка содержимого         size ctime mtime
+                                 ctimeMs 11:39:33.919 -> 11:39:33.981 (+61.9995 ms)
+                                 mtimeMs 11:39:33.919 -> 11:39:33.981 (+61.9995 ms)
+файл: правка + возврат mtime     size ctime
+                                 ctimeMs 11:39:33.981 -> 11:39:34.042 (+60.9998 ms)
+файл: chmod 444                  mode
+файл: rename f -> g              (ничего)
+файл: unlink + create g          size btime
+                                 birthtimeMs 11:39:33.919 -> 11:39:34.042 (+122.9993 ms)
+файл: copy g -> h                ino DIFF, btime SAME, ctime DIFF
+папка: mkdir sub                 ctime mtime
+                                 ctimeMs 11:39:34.042 -> 11:39:34.043 (+1.0000 ms)
+                                 mtimeMs 11:39:34.042 -> 11:39:34.043 (+1.0000 ms)
+папка: write sub/x (внук)        (ничего)
+папка: rm -r sub                 (ничего)
+папка: chmod                     (ничего)
+папка: rm+mkdir rc               (ничего)
+                                btime SAME -> гейт по birthtime не отличит пересоздание, ino SAME
+
+mtime resolution (12 записей, 12 уникальных)
+  целые мс (без дроби)   нет   дробь: 0.697998046875
+  минимальная дельта     24.9998 ms
+  сетка (НОД дельт)      по дельтам не определить
+birthtime mkdir (папка)    повторов 36/39, min Δ 1.0000 ms, уникальных 4/40
+birthtime write (файл)     повторов 36/39, min Δ 1.0000 ms, уникальных 4/40
+birthtime папка       0 -> 11:39:34.361
+                       300 -> 11:39:34.662  (Δbtime 300.9983 ms)
+                       900 -> 11:39:35.562  (Δbtime 899.9949 ms)
+                      1500 -> 11:39:37.063  (Δbtime 1500.9912 ms)
+                      2100 -> 11:39:39.164  (Δbtime 2100.9878 ms)
+birthtime файл        0 -> 11:39:39.164
+                       300 -> 11:39:39.465  (Δbtime 300.9983 ms)
+                       900 -> 11:39:40.365  (Δbtime 899.9949 ms)
+                      1500 -> 11:39:41.866  (Δbtime 1500.9912 ms)
+                      2100 -> 11:39:43.967  (Δbtime 2100.9878 ms)
+
+fs.watch: вотчер на самом каталоге fsc_check (recursive: false), вложенное ему не видно:
+  mkdir w                    [["rename","w"]]
+  rename w -> w2             [["rename","w"],["rename","w2"]]
+  rm -r w2                   [["rename","w2"]]
+  write new file n           [["rename","n"],["change","n"]]
+  write again n              [["change","n"]]
+
+fs.watch, имена: тот же вотчер на каталоге fsc_check, смотрим что в name:
+  mkdir a                    rename "a"
+  mkdir a/a                  (ничего)
+  write a/a/x                (ничего)
+  mv a/a a/b                 (ничего)
+  mv a a1                    rename "a", rename "a1"
+  write a1/b/y (внук)        (ничего)
+  mv a1/b a1/c               (ничего)
+  rm -rf a1                  rename "a1"
+  mkdir z (жив ли вотчер)    rename "z"
+  пустой name: 0 событий (Linux: inotify всегда отдаёт имя)
+  вотчер на файле (эталон)   change "file"
+
+version-кандидаты: Δ = поле изменилось, · = нет
+  файл: rm+create в одном тике   ino ·  size ·  nlink ·  btime ·  mtime ·
+  файл: правка, длина меняется   ino ·  size Δ  nlink ·  btime ·  mtime ·
+  файл: перезапись той же длины  ino ·  size ·  nlink ·  btime ·  mtime ·
+  файл: touch (utimes)           ino ·  size ·  nlink ·  btime ·  mtime Δ
+  файл: rename vv -> vv2         ino ·  size ·  nlink ·  btime ·  mtime ·
+  btime - mtime после создания = 0.0000 ms  (btime 11:39:48.583, mtime 11:39:48.583)
+  папка: mkdir s (подкаталог)    ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: create f (файл)         ino ·  size ·  nlink ·  btime ·  mtime Δ
+  папка: rm -r s                 ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: правка f (внук)         ino ·  size ·  nlink ·  btime ·  mtime ·
+
+tunneling (пауза между rm и create):
+     0 ms  btime SAME -> btime не сдвинулся (сетка либо tunneling)  (Δ 0.0000 ms), ino SAME
+     5 ms  btime DIFF -> новый  (Δ 5.0000 ms), ino SAME
+   500 ms  btime DIFF -> новый  (Δ 505.9971 ms), ino SAME
+  1200 ms  btime DIFF -> новый  (Δ 1706.9902 ms), ino SAME
+
+hardlink hl2: ino SAME (inode общий), nlink 1 -> 2
+
+снимок для cmp: /tmp/fsc-check-ntfs.7VFQg3/fsc_check/.snap.json
+fs: 0x7366746E NTFS (ntfs3)  (после remount)
+
+fresh: до/после remount          (ничего)
+  fresh: ctime == mtime -> синтезируется из mtime
+old: до/после remount            (ничего)
+  old: ctime != mtime -> отдельное поле
+dir: до/после remount            (ничего)
+  dir: ctime == mtime -> синтезируется из mtime
+
+ctime SAME после remount = ctime не теряется при umount; DIFF = живёт только в памяти
+
+=== fat32 ===
+образ: /dev/shm/fsc-check-fat32-293982.img (64 МБ)
+точка: /tmp/fsc-check-fat32.C8XWoe, драйвер: vfat
+mkfs.fat 4.2 (2021-01-31)
+platform : linux x64 node v26.14.0
+target   : /tmp/fsc-check-fat32.C8XWoe/fsc_check
+fs       : 0x4D44 FAT (vfat)
+mount    : /dev/loop0 on /tmp/fsc-check-fat32.C8XWoe (vfat) rw,relatime
+tz       : Europe/Moscow offset -180 min
+
+файл: правка содержимого         size
+файл: правка + возврат mtime     size
+файл: chmod 444                  (ничего)
+файл: rename f -> g              (ничего)
+файл: unlink + create g          ino size btime
+                                 birthtimeMs 11:39:50.900 -> 11:39:51.030 (+130.0000 ms)
+файл: copy g -> h                ino DIFF, btime SAME, ctime DIFF
+папка: mkdir sub                 nlink
+папка: write sub/x (внук)        (ничего)
+папка: rm -r sub                 nlink
+папка: chmod                     (ничего)
+папка: rm+mkdir rc               ino
+                                btime SAME -> гейт по birthtime не отличит пересоздание, ino DIFF -> отличает пересоздание
+
+mtime resolution (12 записей, 1 уникальных)
+  целые мс (без дроби)   ДА   дробь: 0
+  минимальная дельта     все одинаковые!
+  сетка (НОД дельт)      по дельтам не определить
+birthtime mkdir (папка)    повторов 39/39, min Δ все одинаковые, уникальных 1/40
+birthtime write (файл)     повторов 38/39, min Δ 10.0000 ms, уникальных 2/40
+birthtime папка       0 -> 11:39:51.350
+                       300 -> 11:39:51.650  (Δbtime 300.0000 ms)
+                       900 -> 11:39:52.550  (Δbtime 900.0000 ms)
+                      1500 -> 11:39:54.050  (Δbtime 1500.0000 ms)
+                      2100 -> 11:39:56.150  (Δbtime 2100.0000 ms)
+birthtime файл        0 -> 11:39:56.150
+                       300 -> 11:39:56.450  (Δbtime 300.0000 ms)
+                       900 -> 11:39:57.350  (Δbtime 900.0000 ms)
+                      1500 -> 11:39:58.850  (Δbtime 1500.0000 ms)
+                      2100 -> 11:40:00.950  (Δbtime 2100.0000 ms)
+
+fs.watch: вотчер на самом каталоге fsc_check (recursive: false), вложенное ему не видно:
+  mkdir w                    [["rename","w"]]
+  rename w -> w2             [["rename","w"],["rename","w2"]]
+  rm -r w2                   [["rename","w2"]]
+  write new file n           [["rename","n"],["change","n"]]
+  write again n              [["change","n"]]
+
+fs.watch, имена: тот же вотчер на каталоге fsc_check, смотрим что в name:
+  mkdir a                    rename "a"
+  mkdir a/a                  (ничего)
+  write a/a/x                (ничего)
+  mv a/a a/b                 (ничего)
+  mv a a1                    rename "a", rename "a1"
+  write a1/b/y (внук)        (ничего)
+  mv a1/b a1/c               (ничего)
+  rm -rf a1                  rename "a1"
+  mkdir z (жив ли вотчер)    rename "z"
+  пустой name: 0 событий (Linux: inotify всегда отдаёт имя)
+  вотчер на файле (эталон)   change "file"
+
+version-кандидаты: Δ = поле изменилось, · = нет
+  файл: rm+create в одном тике   ino Δ  size ·  nlink ·  btime ·  mtime ·
+  файл: правка, длина меняется   ino ·  size Δ  nlink ·  btime ·  mtime ·
+  файл: перезапись той же длины  ino ·  size ·  nlink ·  btime ·  mtime ·
+  файл: touch (utimes)           ino ·  size ·  nlink ·  btime ·  mtime Δ
+  файл: rename vv -> vv2         ino ·  size ·  nlink ·  btime ·  mtime ·
+  btime - mtime после создания = 1570.0000 ms  (btime 11:40:05.570, mtime 11:40:04.000)
+  папка: mkdir s (подкаталог)    ino ·  size ·  nlink Δ  btime ·  mtime ·
+  папка: create f (файл)         ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: rm -r s                 ino ·  size ·  nlink Δ  btime ·  mtime ·
+  папка: правка f (внук)         ino ·  size ·  nlink ·  btime ·  mtime ·
+
+tunneling (пауза между rm и create):
+     0 ms  btime SAME -> btime не сдвинулся (сетка либо tunneling)  (Δ 0.0000 ms), ino DIFF
+     5 ms  btime SAME -> btime не сдвинулся (сетка либо tunneling)  (Δ 0.0000 ms), ino DIFF
+   500 ms  btime DIFF -> новый  (Δ 500.0000 ms), ino DIFF
+  1200 ms  btime DIFF -> новый  (Δ 1700.0000 ms), ino DIFF
+
+hardlink hl2: (пропущено: EPERM)
+
+снимок для cmp: /tmp/fsc-check-fat32.C8XWoe/fsc_check/.snap.json
+fs: 0x4D44 FAT (vfat)  (после remount)
+
+fresh: до/после remount          ino
+  fresh: ctime == mtime -> синтезируется из mtime
+old: до/после remount            ino
+  old: ctime == mtime -> синтезируется из mtime
+dir: до/после remount            ino
+  dir: ctime == mtime -> синтезируется из mtime
+
+ctime SAME после remount = ctime не теряется при umount; DIFF = живёт только в памяти
+
+=== exfat ===
+образ: /dev/shm/fsc-check-exfat-293982.img (64 МБ)
+точка: /tmp/fsc-check-exfat.okCQMQ, драйвер: exfat (или exfat)
+mkexfatfs 1.4.0
+mkfs -L EXFAT не сработал, повтор без опций:
+  /usr/bin/mkfs.exfat: invalid option -- 'L'
+  Usage: /usr/bin/mkfs.exfat [-i volume-id] [-n label] [-p partition-first-sector] [-s sectors-per-cluster] [-V] <device>
+mkexfatfs 1.4.0
+Creating... done.
+Flushing... done.
+File system created successfully.
+platform : linux x64 node v26.14.0
+target   : /tmp/fsc-check-exfat.okCQMQ/fsc_check
+fs       : 0x65735546 FUSE
+mount    : /dev/loop0 on /tmp/fsc-check-exfat.okCQMQ (fuseblk) rw,nosuid,nodev,relatime
+tz       : Europe/Moscow offset -180 min
+
+внимание: смонтирован fuseblk, а не exfat (fuse) — stat/вотчер могут вести себя иначе
+
+файл: правка содержимого         size
+файл: правка + возврат mtime     size
+файл: chmod 444                  (ничего)
+файл: rename f -> g              (ничего)
+файл: unlink + create g          ino size
+файл: copy g -> h                ino DIFF, btime SAME, ctime DIFF
+папка: mkdir sub                 (ничего)
+папка: write sub/x (внук)        (ничего)
+папка: rm -r sub                 (ничего)
+папка: chmod                     (ничего)
+папка: rm+mkdir rc               ino
+                                btime SAME -> гейт по birthtime не отличит пересоздание, ino DIFF -> отличает пересоздание
+
+mtime resolution (12 записей, 1 уникальных)
+  целые мс (без дроби)   ДА   дробь: 0
+  минимальная дельта     все одинаковые!
+  сетка (НОД дельт)      по дельтам не определить
+birthtime mkdir (папка)    btime = 0 (ФС не отдаёт время создания) — тест неприменим
+birthtime write (файл)     btime = 0 (ФС не отдаёт время создания) — тест неприменим
+birthtime папка    btime = 0 (ФС не отдаёт время создания) — тест неприменим
+birthtime файл     btime = 0 (ФС не отдаёт время создания) — тест неприменим
+
+fs.watch: вотчер на самом каталоге fsc_check (recursive: false), вложенное ему не видно:
+  mkdir w                    [["rename","w"]]
+  rename w -> w2             [["rename","w"],["rename","w2"]]
+  rm -r w2                   [["rename","w2"]]
+  write new file n           [["rename","n"],["change","n"]]
+  write again n              [["change","n"]]
+
+fs.watch, имена: тот же вотчер на каталоге fsc_check, смотрим что в name:
+  mkdir a                    rename "a"
+  mkdir a/a                  (ничего)
+  write a/a/x                (ничего)
+  mv a/a a/b                 (ничего)
+  mv a a1                    rename "a", rename "a1"
+  write a1/b/y (внук)        (ничего)
+  mv a1/b a1/c               (ничего)
+  rm -rf a1                  rename "a1"
+  mkdir z (жив ли вотчер)    rename "z"
+  пустой name: 0 событий (Linux: inotify всегда отдаёт имя)
+  вотчер на файле (эталон)   change "file"
+
+version-кандидаты: Δ = поле изменилось, · = нет
+  файл: rm+create в одном тике   ino Δ  size ·  nlink ·  btime ·  mtime ·
+  файл: правка, длина меняется   ino ·  size Δ  nlink ·  btime ·  mtime ·
+  файл: перезапись той же длины  ino ·  size ·  nlink ·  btime ·  mtime ·
+  файл: touch (utimes)           ino ·  size ·  nlink ·  btime ·  mtime Δ
+  файл: rename vv -> vv2         ino ·  size ·  nlink ·  btime ·  mtime ·
+  btime - mtime: btime отсутствует (0) — считать нечего
+  папка: mkdir s (подкаталог)    ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: create f (файл)         ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: rm -r s                 ino ·  size ·  nlink ·  btime ·  mtime ·
+  папка: правка f (внук)         ino ·  size ·  nlink ·  btime ·  mtime ·
+
+tunneling: btime = 0 (ФС не отдаёт время создания) — тест неприменим
+
+hardlink hl2: (пропущено: EPERM)
+
+снимок для cmp: /tmp/fsc-check-exfat.okCQMQ/fsc_check/.snap.json
+fs: 0x65735546 FUSE  (после remount)
+
+fresh: до/после remount          ino
+  fresh: ctime == mtime -> синтезируется из mtime
+old: до/после remount            ino
+  old: ctime == mtime -> синтезируется из mtime
+dir: до/после remount            ino
+  dir: ctime == mtime -> синтезируется из mtime
+
+ctime SAME после remount = ctime не теряется при umount; DIFF = живёт только в памяти
+
+=== ext4 ===
+образ: /dev/shm/fsc-check-ext4-293982.img (64 МБ)
+точка: /tmp/fsc-check-ext4.TCoMLb, драйвер: ext4
+platform : linux x64 node v26.14.0
+target   : /tmp/fsc-check-ext4.TCoMLb/fsc_check
+fs       : 0xEF53 ext2/3/4
+mount    : /dev/loop0 on /tmp/fsc-check-ext4.TCoMLb (ext4) rw,relatime
+tz       : Europe/Moscow offset -180 min
+
+файл: правка содержимого         size ctime mtime
+                                 ctimeMs 11:40:23.237 -> 11:40:23.298 (+60.9995 ms)
+                                 mtimeMs 11:40:23.237 -> 11:40:23.298 (+60.9995 ms)
+файл: правка + возврат mtime     size ctime
+                                 ctimeMs 11:40:23.299 -> 11:40:23.359 (+59.9998 ms)
+файл: chmod 444                  mode ctime
+                                 ctimeMs 11:40:23.359 -> 11:40:23.360 (+1.0000 ms)
+файл: rename f -> g              ctime
+                                 ctimeMs 11:40:23.361 -> 11:40:23.361 (+0.0945 ms)
+файл: unlink + create g          size btime ctime
+                                 birthtimeMs 11:40:23.237 -> 11:40:23.361 (+124.3447 ms)
+                                 ctimeMs 11:40:23.361 -> 11:40:23.361 (+0.2751 ms)
+файл: copy g -> h                ino DIFF, btime SAME, ctime DIFF
+папка: mkdir sub                 nlink ctime mtime
+                                 ctimeMs 11:40:23.361 -> 11:40:23.362 (+0.5503 ms)
+                                 mtimeMs 11:40:23.361 -> 11:40:23.362 (+0.5503 ms)
+папка: write sub/x (внук)        (ничего)
+папка: rm -r sub                 nlink ctime mtime
+                                 ctimeMs 11:40:23.362 -> 11:40:23.362 (+0.6445 ms)
+                                 mtimeMs 11:40:23.362 -> 11:40:23.362 (+0.6445 ms)
+папка: chmod                     ctime
+                                 ctimeMs 11:40:23.362 -> 11:40:23.363 (+0.2788 ms)
+папка: rm+mkdir rc               btime ctime mtime
+                                 birthtimeMs 11:40:23.363 -> 11:40:23.363 (+0.1360 ms)
+                                 ctimeMs 11:40:23.363 -> 11:40:23.363 (+0.1360 ms)
+                                 mtimeMs 11:40:23.363 -> 11:40:23.363 (+0.1360 ms)
+                                btime DIFF -> отличит, ino SAME
+
+mtime resolution (12 записей, 12 уникальных)
+  целые мс (без дроби)   нет   дробь: 0.672607421875
+  минимальная дельта     24.7393 ms
+  сетка (НОД дельт)      по дельтам не определить
+birthtime mkdir (папка)    повторов 0/39, min Δ 0.0806 ms, уникальных 40/40
+birthtime write (файл)     повторов 0/39, min Δ 0.0642 ms, уникальных 40/40
+birthtime папка       0 -> 11:40:23.682
+                       300 -> 11:40:23.982  (Δbtime 299.5725 ms)
+                       900 -> 11:40:24.883  (Δbtime 900.9946 ms)
+                      1500 -> 11:40:26.384  (Δbtime 1500.9915 ms)
+                      2100 -> 11:40:28.484  (Δbtime 2099.9878 ms)
+birthtime файл        0 -> 11:40:28.485
+                       300 -> 11:40:28.785  (Δbtime 299.9983 ms)
+                       900 -> 11:40:29.686  (Δbtime 900.9946 ms)
+                      1500 -> 11:40:31.186  (Δbtime 1499.9915 ms)
+                      2100 -> 11:40:33.287  (Δbtime 2100.9878 ms)
+
+fs.watch: вотчер на самом каталоге fsc_check (recursive: false), вложенное ему не видно:
+  mkdir w                    [["rename","w"]]
+  rename w -> w2             [["rename","w"],["rename","w2"]]
+  rm -r w2                   [["rename","w2"]]
+  write new file n           [["rename","n"],["change","n"]]
+  write again n              [["change","n"]]
+
+fs.watch, имена: тот же вотчер на каталоге fsc_check, смотрим что в name:
+  mkdir a                    rename "a"
+  mkdir a/a                  (ничего)
+  write a/a/x                (ничего)
+  mv a/a a/b                 (ничего)
+  mv a a1                    rename "a", rename "a1"
+  write a1/b/y (внук)        (ничего)
+  mv a1/b a1/c               (ничего)
+  rm -rf a1                  rename "a1"
+  mkdir z (жив ли вотчер)    rename "z"
+  пустой name: 0 событий (Linux: inotify всегда отдаёт имя)
+  вотчер на файле (эталон)   change "file"
+
+version-кандидаты: Δ = поле изменилось, · = нет
+  файл: rm+create в одном тике   ino ·  size ·  nlink ·  btime Δ  mtime Δ
+  файл: правка, длина меняется   ino ·  size Δ  nlink ·  btime ·  mtime Δ
+  файл: перезапись той же длины  ino ·  size ·  nlink ·  btime ·  mtime Δ
+  файл: touch (utimes)           ino ·  size ·  nlink ·  btime ·  mtime Δ
+  файл: rename vv -> vv2         ino ·  size ·  nlink ·  btime ·  mtime ·
+  btime - mtime после создания = 0.0000 ms  (btime 11:40:37.903, mtime 11:40:37.903)
+  папка: mkdir s (подкаталог)    ino ·  size ·  nlink Δ  btime ·  mtime Δ
+  папка: create f (файл)         ino ·  size ·  nlink ·  btime ·  mtime Δ
+  папка: rm -r s                 ino ·  size ·  nlink Δ  btime ·  mtime Δ
+  папка: правка f (внук)         ino ·  size ·  nlink ·  btime ·  mtime ·
+
+tunneling (пауза между rm и create):
+     0 ms  btime DIFF -> новый  (Δ 0.2676 ms), ino SAME
+     5 ms  btime DIFF -> новый  (Δ 4.5247 ms), ino SAME
+   500 ms  btime DIFF -> новый  (Δ 505.5217 ms), ino SAME
+  1200 ms  btime DIFF -> новый  (Δ 1705.5149 ms), ino SAME
+
+hardlink hl2: ino SAME (inode общий), nlink 1 -> 2
+
+снимок для cmp: /tmp/fsc-check-ext4.TCoMLb/fsc_check/.snap.json
+fs: 0xEF53 ext2/3/4  (после remount)
+
+fresh: до/после remount          (ничего)
+  fresh: ctime == mtime -> синтезируется из mtime
+old: до/после remount            (ничего)
+  old: ctime != mtime -> отдельное поле
+dir: до/после remount            (ничего)
+  dir: ctime == mtime -> синтезируется из mtime
+
+ctime SAME после remount = ctime не теряется при umount; DIFF = живёт только в памяти
+
+=== tmpfs ===
+точка: /tmp/fsc-check-tmpfs.ljEIZc, драйвер: tmpfs
+tmpfs: образ не нужен, размер 64 МБ, umount стирает содержимое
+  mount: /tmp/fsc-check-tmpfs.ljEIZc: fsconfig() failed: tmpfs: Unknown parameter 'umask'.
+         dmesg(1) may have more information after failed mount system call.
+не смонтировалось
+usage: node fsc-check.mjs <папка на тестируемой ФС> [cmp]
+прогон завершился с ошибкой
+remount: tmpfs стирает содержимое при umount — сравнение пропущено
